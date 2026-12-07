@@ -421,7 +421,10 @@ function updatePinButton() {
     btn.setAttribute('aria-pressed', String(Boolean(isThisOne)));
     btn.querySelector('.toolbar-label').textContent = t(isThisOne ? 'compare.unpin' : 'compare.pin');
     btn.setAttribute('aria-label', t(isThisOne ? 'compare.unpinAria' : 'compare.pinAria'));
-    btn.title = pinned && !isThisOne ? t('compare.against', { name: pinned.name }) : '';
+    // Icon-only below 820px: the tooltip names the action when nothing else does.
+    btn.title = pinned && !isThisOne
+        ? t('compare.against', { name: pinned.name })
+        : t(isThisOne ? 'compare.unpinAria' : 'compare.pinAria');
 }
 
 $('#share-btn').addEventListener('click', openShare);

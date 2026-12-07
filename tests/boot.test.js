@@ -146,6 +146,15 @@ describe('app boot', () => {
         setLocale('fr');
     });
 
+    it('names every icon-only toolbar button in a tooltip', () => {
+        // Below 820px only the share button keeps its visible label.
+        for (const id of ['summary-btn', 'story-toggle', 'period-btn', 'reset-btn']) {
+            const btn = document.getElementById(id);
+            expect(btn.title, id).toBe(btn.getAttribute('aria-label'));
+            expect(btn.title, id).not.toBe('');
+        }
+    });
+
     it('starts the demo when the hash changes to #demo on an open page', () => {
         // Must run last: it leaves the page on the loading screen.
         window.location.hash = '#demo';
