@@ -49,7 +49,7 @@ export function labelThemeButton(btn, theme) {
     btn.setAttribute('title', t(theme === 'dark' ? 'theme.light' : 'theme.dark'));
 }
 
-/** Page backgrounds per theme — `--bg-dark` in css/style.css. */
+/** Page backgrounds per theme — `--bg-dark` in css/base.css (dark) and css/slides.css (light). */
 export const THEME_COLORS = { dark: '#0a0a0a', light: '#f7f7f9' };
 
 /**

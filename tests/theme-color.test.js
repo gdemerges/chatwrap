@@ -7,7 +7,8 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { initTheme, THEME_COLORS } from '../js/ui/chrome.js';
 
-const css = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '..', 'css/style.css'), 'utf8');
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const css = ['base', 'slides'].map((f) => readFileSync(resolve(root, `css/${f}.css`), 'utf8')).join('\n');
 
 describe('theme-color', () => {
     beforeEach(() => {

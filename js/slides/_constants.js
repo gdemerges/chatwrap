@@ -2,7 +2,7 @@
  * Slide backgrounds are themed, not cycled.
  *
  * The colour follows the deck section, so a section change is visible at a
- * glance. Each key below maps to a `--gradient-*` defined in css/style.css.
+ * glance. Each key below maps to a `--gradient-*` defined in css/base.css.
  */
 export const THEME = {
     intro:     'slide-gradient-1',   // deep indigo — the opening

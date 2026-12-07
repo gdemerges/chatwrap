@@ -1,0 +1,330 @@
+/* Upload additions, error screen, profiles, chapters, interaction graph, recap, light-theme and motion corrections.
+   One of six stylesheets loaded in order by index.html and dashboard.html
+   (see CLAUDE.md): later files override earlier ones, so the order is
+   part of the cascade. */
+
+/* ============================================================
+   UPLOAD SCREEN ADDITIONS
+   ============================================================ */
+
+.ghost-btn {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.ghost-btn:hover {
+    background: var(--surface);
+    color: var(--text-primary);
+    border-color: var(--accent-green);
+}
+.ghost-btn strong { color: var(--accent-green); }
+
+/* `.how-to` is a <details>: the export steps start collapsed so the drop zone
+   stays above the fold. */
+.how-to { margin-top: 1.5rem; }
+.how-to summary {
+    cursor: pointer;
+    list-style: none;
+    text-align: center;
+}
+.how-to summary::-webkit-details-marker { display: none; }
+.how-to summary h3 {
+    display: inline;
+    margin: 0;
+}
+.how-to summary::after {
+    content: ' ▾';
+    color: var(--text-muted);
+}
+.how-to[open] summary::after { content: ' ▴'; }
+.how-to[open] summary { margin-bottom: 1rem; }
+
+/* ============================================================
+   ERROR SCREEN
+   ============================================================ */
+
+#error-screen {
+    background: var(--gradient-8);
+    overflow-y: auto;
+    padding: 2rem 1rem;
+}
+.error-container {
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+}
+.error-icon { font-size: 3rem; margin-bottom: 0.75rem; }
+.error-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 0.95rem + 1.5vw, 1.6rem);
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+}
+.error-message {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+.error-diagnostics {
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 16px;
+    background: var(--surface);
+    text-align: left;
+}
+.diag-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+}
+.diag-grid div { margin: 0; }
+.diag-grid dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+.diag-grid dd { margin: 0.15rem 0 0; font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; }
+.diag-label { margin: 1rem 0 0.4rem; font-size: 0.78rem; color: var(--text-muted); }
+.diag-samples { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.diag-samples code {
+    display: block;
+    padding: 0.4rem 0.55rem;
+    border-radius: 8px;
+    background: var(--surface-strong);
+    font-size: 0.75rem;
+    word-break: break-all;
+}
+.error-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* ============================================================
+   PROFILE CARDS
+   ============================================================ */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    text-align: left;
+}
+.profile-card {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--surface-border);
+    border-left: 3px solid var(--profile-color, var(--accent-purple));
+    border-radius: 14px;
+    background: var(--surface);
+}
+.profile-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.85rem;
+}
+.profile-avatar {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--profile-color, var(--accent-purple));
+    color: #06060c;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+.profile-head h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.profile-traits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.55rem 0.4rem;
+}
+.profile-trait-value {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+.profile-trait-label {
+    display: block;
+    font-size: 0.66rem;
+    color: var(--text-muted);
+    line-height: 1.25;
+}
+.profile-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.85rem;
+}
+.profile-badge {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+.profile-badge small { opacity: 0.6; }
+
+/* ============================================================
+   CHAPTERS
+   ============================================================ */
+
+.chapter-list {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: left;
+}
+.chapter-item {
+    display: flex;
+    gap: 0.9rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+}
+.chapter-spine {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    width: 34px;
+    flex: 0 0 auto;
+}
+.chapter-dot { font-size: 1.1rem; }
+.chapter-bar {
+    width: 4px;
+    min-height: 8px;
+    flex: 1;
+    border-radius: 2px;
+    background: var(--chapter-color, var(--accent-purple));
+    opacity: 0.75;
+}
+.chapter-index {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+.chapter-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--chapter-color, var(--text-primary));
+}
+.chapter-range { font-size: 0.82rem; color: var(--text-secondary); }
+.chapter-figures { font-size: 0.78rem; color: var(--text-muted); }
+
+/* ============================================================
+   INTERACTION GRAPH
+   ============================================================ */
+
+.network-wrap {
+    max-width: 380px;
+    margin: 1rem auto 0.5rem;
+}
+.network-svg {
+    width: 100%;
+    height: auto;
+    color: var(--text-secondary);
+    overflow: visible;
+}
+.slide.active .network-chords path {
+    animation: draw-chord 0.8s ease both;
+    animation-delay: 0.25s;
+}
+@keyframes draw-chord {
+    from { opacity: 0; }
+}
+.slide.active .network-nodes circle {
+    animation: popIn 0.4s ease both;
+    animation-delay: 0.45s;
+}
+
+/* ============================================================
+   RECAP ACTIONS
+   ============================================================ */
+
+.recap-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+}
+
+/* ============================================================
+   LIGHT-THEME CORRECTIONS
+   ------------------------------------------------------------
+   These controls were painted with hard-coded white overlays,
+   which vanished on the pale light-theme gradients.
+   ============================================================ */
+
+:root[data-theme="light"] .deck-toolbar {
+    background: rgba(255, 255, 255, 0.82);
+    border-color: rgba(15, 23, 42, 0.12);
+}
+:root[data-theme="light"] .toolbar-btn { color: rgba(15, 23, 42, 0.72); }
+:root[data-theme="light"] .toolbar-btn:hover,
+:root[data-theme="light"] .toolbar-btn[aria-pressed="true"] {
+    background: rgba(15, 23, 42, 0.08);
+    color: #0f172a;
+}
+:root[data-theme="light"] .toolbar-btn-primary,
+:root[data-theme="light"] .toolbar-btn-primary:hover {
+    background: #0f766e;
+    color: #ffffff;
+}
+:root[data-theme="light"] .swipe-hint {
+    color: rgba(15, 23, 42, 0.6);
+}
+:root[data-theme="light"] .profile-avatar { color: #ffffff; }
+:root[data-theme="light"] .dialog-panel { box-shadow: 0 24px 70px rgba(15, 23, 42, 0.18); }
+
+/* ============================================================
+   MOTION PREFERENCES
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .slide.active .slide-tag,
+    .slide.active .slide-title,
+    .slide.active .big-number,
+    .slide.active .big-label,
+    .slide.active .slide-subtitle,
+    .slide.active .stat-grid > *,
+    .slide.active .profile-grid > *,
+    .slide.active .chapter-list > *,
+    .slide.active .plain-list > li,
+    .slide.active .uniq-grid > *,
+    .slide.active .network-chords path,
+    .slide.active .network-nodes circle {
+        animation: none !important;
+    }
+    .dialog-overlay,
+    .dialog-panel { transition: none; }
+    /* Autoplay still works; only the sweeping fill is dropped. */
+    .progress-fill { transition: none; }
+}

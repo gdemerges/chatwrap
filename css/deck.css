@@ -1,0 +1,430 @@
+/* Slide archetypes, reveal choreography, story progress, toolbar, dialogs.
+   One of six stylesheets loaded in order by index.html and dashboard.html
+   (see CLAUDE.md): later files override earlier ones, so the order is
+   part of the cascade. */
+
+/* ============================================================
+   SLIDE ARCHETYPES
+   ------------------------------------------------------------
+   Twenty-eight slides built from one template read as one long
+   slide. Rather than hand-authoring a layout per slide, the
+   shape is derived from what the slide actually contains, so
+   any slide added later inherits the right rhythm.
+   ============================================================ */
+
+/* Hero — a single figure carries the slide, oversized, centred like every
+   other slide. */
+.slide-inner:has(.big-number) {
+    text-align: center;
+}
+.slide-inner:has(.big-number) .big-number {
+    font-size: clamp(3.5rem, 16vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+}
+.slide-inner:has(.big-number) .big-label {
+    font-size: 1.15rem;
+    max-width: 22ch;
+    margin-inline: auto;
+}
+.slide-inner:has(.big-number) .slide-subtitle {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Editorial — a ranking or a list. Title anchored by a hairline rule. */
+.slide-inner:has(.ranking-list) .slide-title,
+.slide-inner:has(.chapter-list) .slide-title,
+.slide-inner:has(.profile-grid) .slide-title {
+    position: relative;
+    padding-bottom: 0.75rem;
+}
+.slide-inner:has(.ranking-list) .slide-title::after,
+.slide-inner:has(.chapter-list) .slide-title::after,
+.slide-inner:has(.profile-grid) .slide-title::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 56px;
+    height: 3px;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.35;
+}
+
+/* Chart hero — the chart is the content, so the type steps back. */
+.slide-inner:has(.chart-wrapper) .slide-title {
+    font-size: clamp(1.3rem, 5vw, 1.75rem);
+}
+
+/* ============================================================
+   REVEAL CHOREOGRAPHY
+   ============================================================ */
+
+.slide.active .slide-tag,
+.slide.active .slide-title,
+.slide.active .big-number,
+.slide.active .big-label,
+.slide.active .slide-subtitle {
+    animation: fadeUp 0.55s ease both;
+}
+.slide.active .slide-tag      { animation-delay: 0.02s; }
+.slide.active .slide-title    { animation-delay: 0.08s; }
+.slide.active .big-number     { animation-delay: 0.08s; }
+.slide.active .big-label      { animation-delay: 0.16s; }
+.slide.active .slide-subtitle { animation-delay: 0.22s; }
+
+/* Generalised stagger: every direct child of a grid/list container fades in
+   after the one before it, whatever the slide is made of. */
+.slide.active .stat-grid > *,
+.slide.active .profile-grid > *,
+.slide.active .chapter-list > *,
+.slide.active .plain-list > li,
+.slide.active .uniq-grid > * {
+    animation: fadeUp 0.5s ease both;
+}
+.slide.active .stat-grid > *:nth-child(1),
+.slide.active .profile-grid > *:nth-child(1),
+.slide.active .chapter-list > *:nth-child(1),
+.slide.active .plain-list > li:nth-child(1),
+.slide.active .uniq-grid > *:nth-child(1) { animation-delay: 0.28s; }
+.slide.active .stat-grid > *:nth-child(2),
+.slide.active .profile-grid > *:nth-child(2),
+.slide.active .chapter-list > *:nth-child(2),
+.slide.active .plain-list > li:nth-child(2),
+.slide.active .uniq-grid > *:nth-child(2) { animation-delay: 0.34s; }
+.slide.active .stat-grid > *:nth-child(3),
+.slide.active .profile-grid > *:nth-child(3),
+.slide.active .chapter-list > *:nth-child(3),
+.slide.active .plain-list > li:nth-child(3),
+.slide.active .uniq-grid > *:nth-child(3) { animation-delay: 0.40s; }
+.slide.active .stat-grid > *:nth-child(n+4),
+.slide.active .profile-grid > *:nth-child(n+4),
+.slide.active .chapter-list > *:nth-child(n+4),
+.slide.active .plain-list > li:nth-child(n+4),
+.slide.active .uniq-grid > *:nth-child(n+4) { animation-delay: 0.46s; }
+
+/* Off-screen slides are heavy (heatmaps, 8-card profile grids). Skip their
+   layout and paint entirely until they are needed. */
+.slide:not(.active) {
+    content-visibility: auto;
+    contain-intrinsic-size: 100vw 100vh;
+}
+
+/* ============================================================
+   STORY PROGRESS
+   ============================================================ */
+
+.story-progress {
+    position: absolute;
+    top: max(0.5rem, env(safe-area-inset-top));
+    left: 0.75rem;
+    right: 0.75rem;
+    z-index: 120;
+    display: flex;
+    gap: 3px;
+    pointer-events: none;
+}
+
+.progress-seg {
+    flex: 1 1 0;
+    min-width: 2px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+}
+.progress-seg.seen { background: rgba(255, 255, 255, 0.62); }
+
+.progress-fill {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: #fff;
+    border-radius: 2px;
+}
+.progress-seg.current { background: rgba(255, 255, 255, 0.35); }
+/* Without autoplay the current segment is simply full — the bar still shows
+   how far through the deck you are. */
+.progress-seg.current .progress-fill { width: 100%; }
+body.story-playing .progress-seg.current .progress-fill { width: 0; }
+
+@keyframes progress-fill {
+    from { width: 0; }
+    to   { width: 100%; }
+}
+
+:root[data-theme="light"] .progress-seg { background: rgba(15, 23, 42, 0.18); }
+:root[data-theme="light"] .progress-seg.seen { background: rgba(15, 23, 42, 0.5); }
+:root[data-theme="light"] .progress-fill { background: rgba(15, 23, 42, 0.85); }
+
+/* ============================================================
+   DECK TOOLBAR
+   ============================================================ */
+
+.deck-toolbar {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    z-index: 200;
+    display: flex;
+    gap: 0.35rem;
+    padding: 0.35rem;
+    border-radius: 999px;
+    background: var(--surface-strong);
+    border: 1px solid var(--surface-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    max-width: calc(100vw - 5.5rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.deck-toolbar::-webkit-scrollbar { display: none; }
+
+.toolbar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex: 0 0 auto;
+    padding: 0.5rem 0.9rem;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+}
+.toolbar-btn:hover {
+    background: var(--surface-strong);
+    color: var(--text-primary);
+}
+.toolbar-btn-primary {
+    background: var(--accent-green);
+    color: var(--on-accent);
+}
+.toolbar-btn-primary:hover {
+    background: #2ee673;
+    color: #04140a;
+}
+.toolbar-btn[aria-pressed="true"] {
+    background: var(--surface-strong);
+    color: var(--text-primary);
+}
+
+/* 820px, not 720px: the labelled toolbar is ~750px in French and German, and
+   between the two it overflowed and clipped its last button mid-word. */
+@media (max-width: 820px) {
+    /* Labels are the first thing to go; the icons stay tappable. */
+    .toolbar-btn .toolbar-label { display: none; }
+    .toolbar-btn { padding: 0.55rem 0.7rem; font-size: 0.95rem; }
+    .toolbar-btn-primary .toolbar-label { display: inline; font-size: 0.8rem; }
+}
+
+/* ============================================================
+   DIALOGS
+   ============================================================ */
+
+.dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    background: var(--scrim);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    overflow-y: auto;
+}
+.dialog-overlay.active { opacity: 1; }
+
+.dialog-panel {
+    width: 100%;
+    max-width: 460px;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 22px;
+    padding: 1.75rem;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    transform: translateY(14px) scale(0.98);
+    transition: transform 0.22s ease;
+}
+.dialog-overlay.active .dialog-panel { transform: none; }
+
+.dialog-title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    color: var(--text-primary);
+}
+
+.dialog-dismiss {
+    display: block;
+    width: 100%;
+    margin-top: 1.25rem;
+    padding: 0.7rem;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.dialog-dismiss:hover { color: var(--text-primary); background: var(--surface); }
+
+/* --- tabs --- */
+.tab-bar {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    margin-bottom: 1.1rem;
+    border-radius: 12px;
+    background: var(--surface);
+}
+.tab-btn {
+    flex: 1;
+    padding: 0.55rem;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.tab-btn.active {
+    background: var(--surface-strong);
+    color: var(--text-primary);
+}
+
+/* --- period picker --- */
+.period-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-height: 46vh;
+    overflow-y: auto;
+}
+.period-option {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.period-option:hover {
+    background: var(--surface-strong);
+    border-color: var(--accent-purple);
+    transform: translateY(-1px);
+}
+.period-option.is-current {
+    border-color: var(--accent-green);
+}
+.period-value {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+.period-count {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+.period-option-all .period-value { font-size: 1rem; }
+
+.field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+.field input {
+    flex: 1;
+    max-width: 60%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+.field-error {
+    margin: 0.25rem 0 0.75rem;
+    color: var(--accent-pink);
+    font-size: 0.82rem;
+}
+
+/* --- share sheet --- */
+.share-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+.share-action {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+.share-action:hover:not(:disabled) {
+    background: var(--surface-strong);
+    border-color: var(--accent-green);
+}
+.share-action:disabled { opacity: 0.55; cursor: progress; }
+.share-action-icon { font-size: 1.4rem; }
+.share-action strong { display: block; font-size: 0.95rem; }
+.share-action small { display: block; margin-top: 0.15rem; color: var(--text-muted); font-size: 0.78rem; }
+
+/* --- switch rows --- */
+.switch-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 14px;
+    background: var(--surface);
+    text-align: left;
+    cursor: pointer;
+}
+.switch-row input { margin-top: 0.15rem; width: 1.05rem; height: 1.05rem; accent-color: var(--accent-green); flex: 0 0 auto; }
+.switch-row strong { display: block; font-size: 0.9rem; color: var(--text-primary); }
+.switch-row small { display: block; margin-top: 0.2rem; color: var(--text-muted); font-size: 0.78rem; line-height: 1.45; }
+.switch-row-compact { margin-top: 1rem; }

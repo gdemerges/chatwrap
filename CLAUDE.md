@@ -87,7 +87,7 @@ des stats (`Stats`, `Message`, `Slide`, `SlideCard`) dans `js/types.d.ts`.
 | `js/lang/chat-locales.js` | Libellés que WhatsApp écrit dans le fichier (médias, notices…) |
 | `js/lang/` | Données de langue (stopwords + `detectLanguage`, lexiques de sentiment) |
 | `sw.js` | Service worker : coquille hors ligne, cache CDN, cible de partage (`share-target`) |
-| `css/style.css`, `css/dashboard.css` | Styles ; thème clair via `:root[data-theme="light"]` |
+| `css/*.css` | Six feuilles chargées **dans cet ordre**, qui fait partie de la cascade : `base` (jetons, polices, accueil, chargement), `slides`, `chrome` (thème, a11y, compteur), `deck` (barre, progression, dialogues), `sections` (profils, chapitres, graphe…), `layout` (refonte, grand écran) ; plus `dashboard.css`. Même liste dans les deux pages et dans `SHELL_ASSETS` de `sw.js` (testé). Thème clair via `:root[data-theme="light"]` |
 | `tests/` | Tests Vitest — `tests/fixtures/` contient des conversations fictives, une par format supporté |
 | `e2e/` | Tests Playwright — worker, Chart.js et canvas dans un vrai navigateur ; import d'un fichier réel, violations CSP, axe (accessibilité) |
 | `scripts/` | `serve.js` (serveur statique des tests e2e), `i18n-missing.js` |

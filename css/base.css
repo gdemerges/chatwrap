@@ -1,0 +1,419 @@
+/* Tokens, fonts, reset, upload and loading screens.
+   One of six stylesheets loaded in order by index.html and dashboard.html
+   (see CLAUDE.md): later files override earlier ones, so the order is
+   part of the cascade. */
+
+/* ============================================
+   WhatsApp Wrapped — design tokens
+   ============================================ */
+
+/* Space Grotesk, self-hosted (see fonts/README.md). Display face only:
+   headings, figures and the logo. Body copy stays on the system stack, which
+   is already tuned for the reader's OS and costs nothing to load. */
+@font-face {
+    font-family: 'Space Grotesk';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('../fonts/space-grotesk-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                   U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                   U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Space Grotesk';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('../fonts/space-grotesk-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+                   U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+                   U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root,
+:root[data-theme="dark"] {
+    --font-display: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    /* Fluid type scale.
+       Sizes used to be fixed rem overridden at 600px, so the deck jumped
+       between two states and read cramped everywhere in between — an iPhone SE
+       and a 27" monitor got the same 4.5rem headline number until the
+       breakpoint fired. Each step interpolates on viewport width instead, with
+       both ends pinned so nothing runs away on a very wide or very narrow
+       screen. */
+    --text-xs:    clamp(0.7rem, 0.66rem + 0.18vw, 0.78rem);
+    --text-sm:    clamp(0.82rem, 0.78rem + 0.2vw, 0.9rem);
+    --text-base:  clamp(0.9rem, 0.85rem + 0.25vw, 1rem);
+    --text-lg:    clamp(1rem, 0.92rem + 0.4vw, 1.2rem);
+    --text-stat:  clamp(1.35rem, 1.05rem + 1.5vw, 1.8rem);
+    --text-title: clamp(1.45rem, 1.05rem + 2vw, 2rem);
+    --text-hero:  clamp(2.6rem, 1.4rem + 6vw, 4.5rem);
+    --text-logo:  clamp(2rem, 1.5rem + 2.5vw, 2.5rem);
+
+    --bg-dark: #0a0a0a;
+    --bg-card: #151515;
+    --accent-green: #25D366;
+    --on-accent: #04140a;      /* ink on an accent-filled control */
+    --heat-empty: rgba(255, 255, 255, 0.06);
+    --accent-purple: #8B5CF6;
+    --accent-pink: #EC4899;
+    --accent-blue: #3B82F6;
+    --accent-orange: #F97316;
+    --accent-yellow: #EAB308;
+    --text-primary: #FFFFFF;
+    --text-secondary: rgba(255, 255, 255, 0.78);
+    --text-muted: rgba(255, 255, 255, 0.62);
+    --grid-line: rgba(255, 255, 255, 0.08);
+    --surface: rgba(255, 255, 255, 0.06);
+    --surface-strong: rgba(255, 255, 255, 0.12);
+    --surface-border: rgba(255, 255, 255, 0.14);
+    --focus-ring: #25D366;
+    --scrim: rgba(4, 4, 12, 0.72);
+    --panel-bg: #14121f;
+    --panel-border: rgba(255, 255, 255, 0.12);
+
+    /* One hue family per section of the deck — see js/slides/_constants.js.
+       The same stops are reproduced in js/export-image.js so a shared image
+       looks like the slide it came from. */
+    --gradient-1:  linear-gradient(135deg, #12103a 0%, #241c63 55%, #2b1d4e 100%); /* intro — indigo */
+    --gradient-2:  linear-gradient(135deg, #2a0b3d 0%, #611a5e 55%, #3a1150 100%); /* people — magenta */
+    --gradient-3:  linear-gradient(135deg, #320f38 0%, #6a1d55 55%, #411550 100%); /* words — plum */
+    --gradient-4:  linear-gradient(135deg, #0b2038 0%, #123a63 55%, #0f2b4d 100%); /* time — ocean */
+    --gradient-5:  linear-gradient(135deg, #3a1020 0%, #7a2438 55%, #4a1430 100%); /* emojis — sunset */
+    --gradient-6:  linear-gradient(135deg, #062a2e 0%, #0e4f52 55%, #0a3540 100%); /* media — teal */
+    --gradient-7:  linear-gradient(135deg, #08281a 0%, #0f4f34 55%, #0b3826 100%); /* mood — forest */
+    --gradient-8:  linear-gradient(135deg, #3a1108 0%, #6e2a12 55%, #45150f 100%); /* relations — ember */
+    --gradient-9:  linear-gradient(135deg, #221046 0%, #3d1f73 55%, #2a1550 100%); /* story — dusk */
+    --gradient-10: linear-gradient(135deg, #101a2c 0%, #1e3450 55%, #16243c 100%); /* fun — steel */
+    --gradient-11: linear-gradient(135deg, #1b1050 0%, #33207e 55%, #221459 100%); /* outro — royal */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-body);
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* ============ UPLOAD SCREEN ============ */
+
+#upload-screen {
+    background: var(--gradient-1);
+    overflow-y: auto;
+    padding: 2rem 1rem;
+}
+
+.upload-container {
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+}
+
+.logo-wrapper {
+    margin-bottom: 1.5rem;
+}
+
+.logo-icon {
+    /* The mark carries its own gradient, so the glow follows the brand colours
+       rather than the UI accent. */
+    margin-bottom: 0.75rem;
+    filter: drop-shadow(0 0 22px rgba(139, 92, 246, 0.45));
+}
+
+.logo-icon svg {
+    width: 64px;
+    height: 64px;
+}
+
+.logo-title {
+    font-family: var(--font-display);
+    font-size: var(--text-logo);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+.logo-title span {
+    /* Same gradient as the mark, so wordmark and icon read as one system. */
+    background: linear-gradient(135deg, #8B5CF6, #EC4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.upload-subtitle {
+    color: var(--text-secondary);
+    font-size: var(--text-lg);
+    margin-bottom: 2rem;
+}
+
+/* ---- What you get, before you hand over a file ----
+   The landing screen described the product but never showed it: the only way
+   to find out what a deck looked like was to upload a conversation, which is
+   exactly the step people hesitate on. Three miniature cards, in the deck's own
+   gradients, standing in for the real thing — and the whole block loads the
+   labelled sample. */
+.demo-peek {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    perspective: 800px;
+}
+
+.peek-card {
+    flex: 0 1 6.5rem;
+    aspect-ratio: 9 / 14;
+    min-width: 0;
+    border-radius: 12px;
+    border: 1px solid var(--surface-border);
+    padding: 0.6rem 0.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    overflow: hidden;
+    color: var(--text-primary);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.peek-1 { background: var(--gradient-1); transform: rotate(-5deg) translateY(4px); }
+.peek-2 { background: var(--gradient-4); transform: translateY(-4px); }
+.peek-3 { background: var(--gradient-5); transform: rotate(5deg) translateY(4px); }
+
+.demo-peek:hover .peek-1,
+.demo-peek:focus-visible .peek-1 { transform: rotate(-8deg) translateY(0); }
+.demo-peek:hover .peek-2,
+.demo-peek:focus-visible .peek-2 { transform: translateY(-9px) scale(1.03); }
+.demo-peek:hover .peek-3,
+.demo-peek:focus-visible .peek-3 { transform: rotate(8deg) translateY(0); }
+
+.peek-num {
+    font-family: var(--font-display);
+    font-size: clamp(0.85rem, 0.6rem + 1.1vw, 1.15rem);
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.peek-lab {
+    font-size: 0.55rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.peek-emoji { font-size: 1.6rem; line-height: 1; }
+
+.peek-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 2.4rem;
+}
+
+.peek-bars i {
+    width: 5px;
+    border-radius: 2px 2px 0 0;
+    background: currentColor;
+    opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .peek-card { transition: none; }
+}
+
+@media (max-width: 380px) {
+    /* Three cards do not fit; the middle one carries the idea on its own. */
+    .peek-1, .peek-3 { display: none; }
+    .peek-2 { flex-basis: 7.5rem; transform: none; }
+}
+
+.how-to {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.how-to h3 {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.step-number {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent-green);
+    color: var(--on-accent);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.step strong {
+    color: var(--text-primary);
+}
+
+.drop-zone {
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 2.5rem 1.5rem;
+    transition: all 0.3s;
+    cursor: pointer;
+    margin-bottom: 1rem;
+}
+
+.drop-zone:hover,
+.drop-zone.dragover {
+    border-color: var(--accent-green);
+    background: color-mix(in srgb, var(--accent-green) 5%, transparent);
+}
+
+.drop-icon {
+    font-size: 2.5rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    font-weight: 300;
+}
+
+.drop-zone p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.drop-or {
+    color: var(--text-muted) !important;
+    font-size: 0.85rem !important;
+    margin: 0.5rem 0;
+}
+
+.file-btn {
+    display: inline-block;
+    padding: 0.6rem 1.5rem;
+    background: var(--accent-green);
+    color: var(--on-accent);
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.file-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--accent-green) 40%, transparent);
+}
+
+.privacy-note {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* ============ LOADING SCREEN ============ */
+
+#loading-screen {
+    background: var(--bg-dark);
+}
+
+.loading-container {
+    text-align: center;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top-color: var(--accent-green);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1.5rem;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.loading-sub {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* The file being read, so a long analysis says *what* it is analysing. */
+.loading-file {
+    margin-top: 0.35rem;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    max-width: min(28rem, 80vw);
+    margin-inline: auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Deliberately quiet, and deliberately always there: reading a large export or
+   downloading the sentiment model can take a while, and there was no way out. */
+.loading-cancel {
+    margin-top: 1.75rem;
+}

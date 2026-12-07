@@ -35,7 +35,7 @@ describe('refuseFraming', () => {
         for (const entry of ['js/app.js', 'js/dashboard.js']) {
             expect(readFileSync(resolve(root, entry), 'utf-8')).toMatch(/^refuseFraming\(\);$/m);
         }
-        expect(readFileSync(resolve(root, 'css/style.css'), 'utf-8'))
+        expect(readFileSync(resolve(root, 'css/layout.css'), 'utf-8'))
             .toMatch(/\.is-framed body \{ display: none !important; \}/);
     });
 });
