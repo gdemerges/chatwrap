@@ -229,7 +229,9 @@ async function handleBlob(blob, { demo = false, name = null } = {}) {
         periodOptions = { years: info.years, yearCounts: info.yearCounts, bounds: info.bounds };
         // A multi-year chat opens on its most recent year (with a toast saying
         // so) rather than a blocking picker; the period button changes it.
-        period = { year: info.years[0], range: null };
+        // The demo spans 14 months: its most recent "year" is two months long,
+        // so it opens on the whole history, which is what it exists to show.
+        period = { year: demo ? null : info.years[0], range: null };
 
         await computeAndShow();
         if (info.years.length > 1 && !demo) {
@@ -507,6 +509,7 @@ async function restore() {
     // #demo is the manifest shortcut target, and a stable entry point for
     // linking someone straight to a working example.
     if (window.location.hash === '#demo') {
+        clearHash();
         runDemo();
         return true;
     }
@@ -554,6 +557,15 @@ renderPrivacyNote();
 renderTipJar();
 trackPageview();
 restore();
+
+// restore() only runs on load: a link to #demo followed from this same page
+// (a manifest shortcut on an open app, a pasted URL) changes only the hash.
+window.addEventListener('hashchange', () => {
+    if (window.location.hash !== '#demo') return;
+    clearHash();
+    runDemo();
+});
+
 // Opened from a file (desktop "Open with"): same path as a file picked here.
 onLaunchFiles(window, (file) => handleFile(normalizeName(file)));
 

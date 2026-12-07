@@ -145,4 +145,13 @@ describe('app boot', () => {
 
         setLocale('fr');
     });
+
+    it('starts the demo when the hash changes to #demo on an open page', () => {
+        // Must run last: it leaves the page on the loading screen.
+        window.location.hash = '#demo';
+        window.dispatchEvent(new window.HashChangeEvent('hashchange'));
+
+        expect(document.querySelector('#loading-screen').classList.contains('active')).toBe(true);
+        expect(window.location.hash).toBe('');
+    });
 });
