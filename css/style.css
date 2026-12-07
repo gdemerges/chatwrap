@@ -2414,18 +2414,32 @@ body.story-playing .progress-seg.current .progress-fill { width: 0; }
    ============================================================ */
 
 
-/* Below ~1180px the language picker + theme toggle would overlap the
-   toolbar's last buttons (toolbar ~750px in FR/DE, corner ~185px). On the deck
-   they climb one row, above the toolbar; the slides make room for it. `#wrapped-screen .slide` outweighs the wide layout's `.slide` padding,
-   which starts at 1024px and comes later in the file. */
+/* Below ~1180px the language picker + theme toggle (bottom-right corner,
+   ~185px) would overlap the toolbar's last buttons on the deck, and the drop
+   zone on a phone's home screen. They move to the top-right corner instead,
+   where nothing else lives: on the deck they sit on the slide counter's line,
+   under the progress bar. The dashboard keeps the bottom corner: its header
+   row already fills the top one. */
 @media (max-width: 1180px) {
+    body:has(#wrapped-screen) .lang-picker,
+    body:has(#wrapped-screen) .theme-toggle {
+        bottom: auto;
+        top: max(0.75rem, env(safe-area-inset-top));
+    }
     body:has(#wrapped-screen.active) .lang-picker,
     body:has(#wrapped-screen.active) .theme-toggle {
-        bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 3.75rem);
+        top: calc(max(0.5rem, env(safe-area-inset-top)) + 1.5rem);
     }
+    body:has(#wrapped-screen) .lang-picker { right: calc(0.75rem + 38px + 0.4rem); }
+    body:has(#wrapped-screen) .theme-toggle { right: 0.75rem; }
     .deck-toolbar { max-width: calc(100vw - 1.5rem); }
-    #wrapped-screen .slide { padding-bottom: 8.75rem; }
-    #wrapped-screen::after { height: 9rem; }
+}
+@media (max-width: 640px) {
+    body:has(#wrapped-screen) .lang-picker { right: calc(0.75rem + 34px + 0.4rem); }
+    body:has(#wrapped-screen) .lang-picker select { height: 34px; }
+    /* Centred, the counter sat under the picker on a phone: it moves to the
+       free left end of the same line. */
+    .slide-counter { left: 0.75rem; transform: none; top: calc(max(0.5rem, env(safe-area-inset-top)) + 1.85rem); }
 }
 
 /* Four columns of figures with units ("25 caractères") overran a 375px screen. */
