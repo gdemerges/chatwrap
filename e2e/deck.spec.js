@@ -194,9 +194,13 @@ test('the A4 poster renders a bitmap that is not blank', async ({ page }) => {
     expect(result.lit / result.total).toBeGreaterThan(0.98);
 });
 
-test('a slide records as a five-second video', async ({ page }) => {
-    // MediaRecorder exists in both engines here; a browser without it never
-    // shows the button (tests/export-video.test.js, tests/share.test.js).
+test('a slide records as a five-second video', async ({ page, browserName }) => {
+    // The Linux WebKit build CI runs claims MP4 support but ships without the
+    // encoders Safari has, so its recorder never finishes (the page now says
+    // so instead of hanging). macOS WebKit, the stand-in for Safari, runs it.
+    test.skip(browserName === 'webkit' && process.platform === 'linux', 'no media encoders in Linux WebKit');
+    // A browser without MediaRecorder never shows the button
+    // (tests/export-video.test.js, tests/share.test.js).
     const errors = await bootDemo(page);
     await page.click('#share-btn');
     const [download] = await Promise.all([

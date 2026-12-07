@@ -120,6 +120,17 @@ describe('renderCardVideo / shareCardVideo, with a stand-in recorder', () => {
         expect(document.querySelectorAll('canvas').length).toBe(0);
     });
 
+    it('gives up, with an error, on a recorder that never stops', async () => {
+        const proto = globalThis.MediaRecorder.prototype;
+        proto.stop = function stop() {};
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+        const result = renderCardVideo(card).catch((err) => err);
+        await vi.runAllTimersAsync();
+        vi.useRealTimers();
+        expect(await result).toBeInstanceOf(Error);
+        expect(document.querySelectorAll('canvas').length).toBe(0);
+    });
+
     it('downloads when there is no share sheet', async () => {
         expect(await shareCardVideo(card, 'chatwrap-x')).toBe('downloaded');
         expect(window.URL.createObjectURL).toHaveBeenCalled();

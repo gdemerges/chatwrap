@@ -20,6 +20,8 @@ export const VIDEO_DURATION_MS = 5000;
 const REVEAL_START = 0.15;   // seconds of background before the content
 const REVEAL_LENGTH = 1.3;   // seconds the top-to-bottom reveal takes
 const FPS = 30;
+/** How long `stop` may take to hand back the file before it counts as failed. */
+const STOP_TIMEOUT_MS = 5000;
 
 /** In order of preference. */
 const MIME_TYPES = [
@@ -133,7 +135,16 @@ export async function renderCardVideo(card) {
             tick();
         });
         recorder.stop();
-        await stopped;
+        // An engine that accepts the container but cannot encode it (WebKit
+        // without its media plugins) never fires `stop`: fail instead of
+        // leaving the share button spinning forever.
+        let watchdog;
+        await Promise.race([
+            stopped,
+            new Promise((_, reject) => {
+                watchdog = setTimeout(() => reject(new Error(t('video.renderFailed'))), STOP_TIMEOUT_MS);
+            }),
+        ]).finally(() => clearTimeout(watchdog));
     } finally {
         stream.getTracks().forEach((track) => track.stop());
         canvas.remove();
