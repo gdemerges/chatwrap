@@ -20,10 +20,10 @@ export default defineConfig({
             // Ratchet: thresholds only go up. Raise them when coverage rises;
             // never lower them.
             thresholds: {
-                statements: 84,
+                statements: 86,
                 branches: 73,
-                functions: 86,
-                lines: 87,
+                functions: 89,
+                lines: 89,
             },
         },
     },

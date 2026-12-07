@@ -95,6 +95,10 @@ beforeAll(async () => {
 
 beforeEach(async () => {
     mode = 'ok';
+    // Close whatever a previous journey left open (Escape is the dialog's own
+    // way out), then drop the overlays that linger for their exit transition.
+    document.body.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    document.querySelectorAll('[role="dialog"]').forEach((d) => d.remove());
     // Back to a clean upload screen between journeys.
     if (active() === 'wrapped-screen') $('#reset-btn').click();
     if (active() === 'error-screen') $('#error-retry').click();
@@ -192,5 +196,77 @@ describe('app journeys', () => {
         expect(active()).toBe('wrapped-screen');
         expect(posted.filter(k => k === 'stats').length).toBe(before + 1);
         expect(posted.filter(k => k === 'load').length).toBeGreaterThan(0);
+    });
+
+    it('takes a file dropped on the drop zone', async () => {
+        const drop = new window.Event('drop', { bubbles: true, cancelable: true });
+        drop.dataTransfer = { files: [fileOf(fixture('ios_fr.txt'), 'chat.txt')] };
+        $('#drop-zone').dispatchEvent(drop);
+        await settle();
+        expect(active()).toBe('wrapped-screen');
+    });
+
+    it('lights the page up while a file is dragged over it', () => {
+        const enter = new window.Event('dragenter');
+        enter.dataTransfer = { types: ['Files'] };
+        window.dispatchEvent(enter);
+        expect(document.body.classList.contains('dragging-file')).toBe(true);
+        window.dispatchEvent(new window.Event('dragleave'));
+        expect(document.body.classList.contains('dragging-file')).toBe(false);
+    });
+
+    it('takes a pasted file on the upload screen', async () => {
+        const paste = new window.Event('paste', { cancelable: true });
+        paste.clipboardData = { files: [fileOf(fixture('ios_fr.txt'), 'chat.txt')] };
+        window.dispatchEvent(paste);
+        await settle();
+        expect(active()).toBe('wrapped-screen');
+    });
+
+    it('opens the file picker from the keyboard', () => {
+        const click = vi.spyOn($('#file-input'), 'click').mockImplementation(() => {});
+        $('#drop-zone').dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter' }));
+        expect(click).toHaveBeenCalled();
+        click.mockRestore();
+    });
+
+    it('refuses a file over the size limit before reading it', async () => {
+        const big = fileOf('x', 'chat.txt');
+        Object.defineProperty(big, 'size', { value: 10 ** 10 });
+        const before = posted.length;
+        await pick(big);
+        expect(active()).toBe('error-screen');
+        expect(posted.length).toBe(before);
+    });
+
+    it('offers the demo from the error screen', async () => {
+        await pick(fileOf('x', 'photo.png'));
+        $('#error-demo').click();
+        await settle();
+        expect(active()).toBe('wrapped-screen');
+    });
+
+    it('opens the share sheet from the toolbar', async () => {
+        await pick(fileOf(fixture('ios_fr.txt'), 'chat.txt'));
+        $('#share-btn').click();
+        const dialog = document.querySelector('[role="dialog"]');
+        expect(dialog?.querySelector('[data-action="link"]')).not.toBeNull();
+        dialog.querySelector('[data-dismiss]').click();
+    });
+
+    it('leaves the deck alone when the period dialog is dismissed', async () => {
+        $('#demo-btn').click();
+        await settle();
+        const before = posted.filter(k => k === 'stats').length;
+        $('#period-btn').click();
+        const dismiss = await vi.waitFor(() => {
+            const btn = document.querySelector('.period-panel [data-dismiss]');
+            if (!btn) throw new Error('no dialog yet');
+            return btn;
+        });
+        dismiss.click();
+        await new Promise(r => setTimeout(r, 0));
+        expect(posted.filter(k => k === 'stats').length).toBe(before);
+        expect(active()).toBe('wrapped-screen');
     });
 });
