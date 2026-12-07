@@ -49,6 +49,21 @@ export function labelThemeButton(btn, theme) {
     btn.setAttribute('title', t(theme === 'dark' ? 'theme.light' : 'theme.dark'));
 }
 
+/** Page backgrounds per theme — `--bg-dark` in css/style.css. */
+export const THEME_COLORS = { dark: '#0a0a0a', light: '#f7f7f9' };
+
+/**
+ * Tint the browser's own chrome (address bar, installed app's title bar) to
+ * match the page. The theme is a saved choice, not `prefers-color-scheme`, so
+ * a `media` attribute on the tag could not follow it.
+ *
+ * @param {string} theme
+ */
+export function syncThemeColor(theme) {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', THEME_COLORS[theme] || THEME_COLORS.dark);
+}
+
 /**
  * Apply the saved theme and wire the toggle.
  *
@@ -59,6 +74,7 @@ export function labelThemeButton(btn, theme) {
 export function initTheme({ onThemeChange } = {}) {
     const saved = localStorage.getItem('theme') || 'dark';
     document.documentElement.dataset.theme = saved;
+    syncThemeColor(saved);
     const btn = $('#theme-toggle');
     if (!btn) return;
     labelThemeButton(btn, saved);
@@ -66,6 +82,7 @@ export function initTheme({ onThemeChange } = {}) {
         const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
         document.documentElement.dataset.theme = next;
         localStorage.setItem('theme', next);
+        syncThemeColor(next);
         labelThemeButton(btn, next);
         onThemeChange?.();
     });
