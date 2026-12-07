@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
+import { MEDIA_BY_TYPE } from '../js/lang/chat-locales.js';
 import {
     parse, detectPattern, parseDate, cleanLine, inferDateOrder, diagnose,
     createStreamParser, stripInvisible,
@@ -193,6 +194,32 @@ describe('parser — languages beyond FR/EN', () => {
         expect(messages.length).toBe(6);
         expect(messages[0].author).toBe('Elif');
         expect(messages.filter(m => m.isMedia).length).toBe(2);
+        expect(messages.filter(m => m.isDeleted).length).toBe(1);
+        expect(messages.filter(m => m.isEdited).length).toBe(1);
+    });
+
+    // One per platform × language pair the other fixtures leave out, each in a
+    // date shape of its own: single-digit month, no comma, dotted date,
+    // two-digit year. Every one carries the encryption notice (dropped), two
+    // media of known types, a deletion and an edit.
+    it.each([
+        ['android_es.txt', 'Lucía', ['images', 'audio']],
+        ['android_pt.txt', 'Beatriz', ['images', 'videos']],
+        ['android_tr.txt', 'Zeynep', ['images', 'stickers']],
+        ['ios_de.txt', 'Lena', ['images', 'stickers']],
+        ['ios_it.txt', 'Chiara', ['images', 'audio']],
+        ['ios_nl.txt', 'Femke', ['images', 'videos']],
+        ['ios_id.txt', 'Dewi', ['images', 'documents']],
+    ])('parses %s', (file, first, mediaTypes) => {
+        const messages = parse(fixture(file));
+        expect(messages.length).toBe(6);
+        expect(messages[0].author).toBe(first);
+        expect(messages[0].datetime.getFullYear()).toBe(2024);
+        expect(messages[0].datetime.getMonth()).toBe(2);
+        expect(messages[0].datetime.getDate()).toBe(15);
+        const typeOf = (m) => Object.keys(MEDIA_BY_TYPE)
+            .find(type => MEDIA_BY_TYPE[type].some(label => m.message.toLowerCase().includes(label)));
+        expect(messages.filter(m => m.isMedia).map(typeOf)).toEqual(mediaTypes);
         expect(messages.filter(m => m.isDeleted).length).toBe(1);
         expect(messages.filter(m => m.isEdited).length).toBe(1);
     });

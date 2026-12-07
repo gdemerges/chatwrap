@@ -1,0 +1,7 @@
+[15.03.24, 14:30:00] Nachrichten und Anrufe sind Ende-zu-Ende-verschlüsselt.
+[15.03.24, 14:30:10] Lena: Hallo zusammen
+[15.03.24, 14:31:10] Jonas: Wie geht's?
+[16.03.24, 09:05:00] Lena: Bild weggelassen
+[16.03.24, 09:06:00] Jonas: Sticker weggelassen
+[17.03.24, 21:15:00] Lena: Diese Nachricht wurde gelöscht.
+[17.03.24, 21:16:00] Jonas: Bis morgen <Diese Nachricht wurde bearbeitet>

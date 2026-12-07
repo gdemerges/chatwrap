@@ -1,0 +1,7 @@
+[15/03/24, 14:30:00] I messaggi e le chiamate sono crittografati end-to-end.
+[15/03/24, 14:30:10] Chiara: Ciao a tutti
+[15/03/24, 14:31:10] Luca: Come state?
+[16/03/24, 09:05:00] Chiara: immagine omessa
+[16/03/24, 09:06:00] Luca: audio omesso
+[17/03/24, 21:15:00] Chiara: Questo messaggio è stato eliminato.
+[17/03/24, 21:16:00] Luca: A domani <Questo messaggio è stato modificato>

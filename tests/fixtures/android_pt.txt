@@ -1,0 +1,7 @@
+15/03/2024 14:30 - As mensagens e as chamadas são protegidas com a criptografia de ponta a ponta.
+15/03/2024 14:30 - Beatriz: Olá pessoal
+15/03/2024 14:31 - Tiago: Tudo bem?
+16/03/2024 09:05 - Beatriz: imagem ocultada
+16/03/2024 09:06 - Tiago: vídeo omitido
+17/03/2024 21:15 - Beatriz: Esta mensagem foi apagada
+17/03/2024 21:16 - Tiago: Até amanhã <Esta mensagem foi editada>
