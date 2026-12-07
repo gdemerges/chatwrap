@@ -82,11 +82,12 @@ describe('renderCardVideo / shareCardVideo, with a stand-in recorder', () => {
             start() {}
             stop() {
                 this.ondataavailable({ data: new Blob([new Uint8Array(chunkSize)]) });
-                queueMicrotask(() => this.onstop());
+                Promise.resolve().then(() => this.onstop());
             }
         };
-        // One frame, already past the end: the loop draws it and stops.
-        globalThis.requestAnimationFrame = (cb) => setTimeout(() => cb(performance.now() + VIDEO_DURATION_MS + 1), 0);
+        // Time runs fast: the first frame is already past the end.
+        let now = 0;
+        vi.spyOn(performance, 'now').mockImplementation(() => (now += VIDEO_DURATION_MS));
         window.URL.createObjectURL = vi.fn(() => 'blob:x');
         window.URL.revokeObjectURL = vi.fn();
         navigator.canShare = undefined;
@@ -94,6 +95,7 @@ describe('renderCardVideo / shareCardVideo, with a stand-in recorder', () => {
     });
 
     afterEach(() => {
+        vi.restoreAllMocks();
         delete globalThis.MediaRecorder;
         delete window.HTMLCanvasElement.prototype.captureStream;
     });

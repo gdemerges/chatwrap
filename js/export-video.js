@@ -119,15 +119,18 @@ export async function renderCardVideo(card) {
 
     try {
         recorder.start(250);
+        // A timer, not requestAnimationFrame: rAF stops in a hidden tab and
+        // in some headless engines, and the recording would never end. Timers
+        // keep firing (throttled at worst, which only lowers the frame rate).
         const start = performance.now();
         await new Promise((resolve) => {
-            const tick = (now) => {
-                const elapsed = now - start;
+            const tick = () => {
+                const elapsed = performance.now() - start;
                 draw(elapsed / 1000);
                 if (elapsed >= VIDEO_DURATION_MS) resolve();
-                else requestAnimationFrame(tick);
+                else setTimeout(tick, 1000 / FPS);
             };
-            requestAnimationFrame(tick);
+            tick();
         });
         recorder.stop();
         await stopped;
