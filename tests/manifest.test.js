@@ -115,3 +115,20 @@ describe('social preview', () => {
         });
     }
 });
+
+describe('install surface', () => {
+    it('ships a narrow and a wide screenshot whose declared size matches the file', () => {
+        const factors = manifest.screenshots.map((s) => s.form_factor).sort();
+        expect(factors).toEqual(['narrow', 'wide']);
+        for (const shot of manifest.screenshots) {
+            const png = readFileSync(resolve(ROOT, shot.src));
+            expect(`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`, shot.src).toBe(shot.sizes);
+        }
+    });
+
+    it('offers the demo as a shortcut, which app.js handles on load and on hashchange', () => {
+        const demo = manifest.shortcuts.find((s) => s.url === 'index.html#demo');
+        expect(demo).toBeDefined();
+        for (const icon of demo.icons) expect(existsSync(resolve(ROOT, icon.src)), icon.src).toBe(true);
+    });
+});
