@@ -15,6 +15,8 @@ import { showToast, showError } from './ui/toast.js';
 import { exportData } from './export-data.js';
 import { readHash } from './ui/hash.js';
 import { track, trackPageview } from './analytics.js';
+import { getPinned, isSameConversation } from './compare.js';
+import { compareYears } from './stats.js';
 
 initLocale();
 applyStaticI18n();
@@ -44,7 +46,7 @@ onLocaleChange(() => {
 });
 
 // ---------- Load ----------
-/** @type {{ stats: any, comparison: any } | null} */
+/** @type {{ stats: any, comparison: any, shared: boolean } | null} */
 let current = null;
 /** Empty string = everyone. Survives a language switch and a re-render. */
 let selectedPerson = '';
@@ -57,7 +59,7 @@ async function boot() {
     const payload = await loadPayload();
     if (!payload) return; // the empty state already in the HTML stands
     const stats = rehydrateDates(payload.stats);
-    current = { stats, comparison: payload.comparison || null };
+    current = { stats, comparison: payload.comparison || null, shared: Boolean(payload.shared) };
     render(stats, current.comparison);
     wireToolbar();
 }
@@ -70,7 +72,7 @@ async function loadPayload() {
             const json = window.LZString.decompressFromEncodedURIComponent(share);
             if (json) {
                 const p = sanitizeShared(JSON.parse(json));
-                return { stats: p.s, comparison: p.c };
+                return { stats: p.s, comparison: p.c, shared: true };
             }
         } catch (e) {
             console.error(e);
@@ -92,6 +94,9 @@ function render(stats, comparison) {
     // what the page is about.
     if (selectedPerson) sections.push(personCard(stats, selectedPerson));
     if (comparison) sections.push(comparisonCard(comparison));
+    // Side by side with the conversation pinned in the deck — only for the
+    // visitor's own analysis: a shared link is someone else's conversation.
+    if (current && !current.shared) sections.push(versusCard(stats));
     sections.push(overviewCard(stats));
     sections.push(rankingCard(stats));
     if (stats.chapters?.length) sections.push(chaptersCard(stats));
@@ -265,13 +270,57 @@ function heroCard(s) {
     </section>`;
 }
 
+/** One metric of a `compareYears` result: before, after, and the trend. */
+function compareRow(label, data, unit = '', num = fmt) {
+    const pct = data.pct;
+    const arrow = pct == null ? '' : pct > 0 ? '▲' : pct < 0 ? '▼' : '=';
+    const trendClass = pct == null ? 'dash-trend-flat' : pct > 0 ? 'dash-trend-up' : pct < 0 ? 'dash-trend-down' : 'dash-trend-flat';
+    return `<tr><td>${label}</td><td>${num(data.previous)}${unit}</td><td>${num(data.current)}${unit}</td><td class="${trendClass}">${arrow} ${pct == null ? t('common.none') : Math.abs(pct) + '%'}</td></tr>`;
+}
+
+/**
+ * The conversation pinned in the deck, next to this one. Same maths as the
+ * deck's versus slide (`compareYears` against the pinned digest), so the two
+ * never disagree.
+ *
+ * @param {any} stats
+ */
+function versusCard(stats) {
+    const pinned = getPinned();
+    if (!pinned || isSameConversation(stats, pinned)) return '';
+    const v = compareYears(stats, pinned.digest);
+    if (!v) return '';
+    const words = (list) => list.length
+        ? list.map(([w]) => `<span class="dash-chip">${escapeHtml(w)}</span>`).join('')
+        : t('common.none');
+    return `
+    <section class="dash-card col-12" id="dash-versus">
+        <h2>${t('slide.versus.title')} <span class="dash-meta">${t('slide.versus.subtitle')}</span></h2>
+        <div class="dash-table-wrap"><table class="dash-table">
+            <thead><tr>
+                <th>${t('dash.metric')}</th>
+                <th>${escapeHtml(pinned.name || t('compare.pinnedFallback'))}</th>
+                <th>${t('compare.currentFallback')}</th>
+                <th>${t('dash.change')}</th>
+            </tr></thead>
+            <tbody>
+                ${compareRow(t('dash.messages'), v.messages)}
+                ${compareRow(t('dash.avgPerDay'), v.avgPerDay, '', fmtDecimal)}
+                ${compareRow(t('slide.comparison.emojis'), v.emojis)}
+                ${compareRow(t('slide.comparison.media'), v.media)}
+                ${compareRow(t('slide.comparison.avgLen'), v.avgMsgLen, ` ${t('units.chars')}`)}
+                ${compareRow(t('slide.comparison.streak'), v.streak, ` ${t('units.days')}`)}
+            </tbody>
+        </table></div>
+        <h3 class="dash-subheading">${t('slide.wordsTrend.appeared')}</h3>
+        <div class="dash-chips">${words(v.appeared)}</div>
+        <h3 class="dash-subheading">${t('slide.wordsTrend.disappeared')}</h3>
+        <div class="dash-chips">${words(v.disappeared)}</div>
+    </section>`;
+}
+
 function comparisonCard(c) {
-    const row = (label, data, unit = '', num = fmt) => {
-        const pct = data.pct;
-        const arrow = pct == null ? '' : pct > 0 ? '▲' : pct < 0 ? '▼' : '=';
-        const trendClass = pct == null ? 'dash-trend-flat' : pct > 0 ? 'dash-trend-up' : pct < 0 ? 'dash-trend-down' : 'dash-trend-flat';
-        return `<tr><td>${label}</td><td>${num(data.previous)}${unit}</td><td>${num(data.current)}${unit}</td><td class="${trendClass}">${arrow} ${pct == null ? t('common.none') : Math.abs(pct) + '%'}</td></tr>`;
-    };
+    const row = compareRow;
     return `
     <section class="dash-card col-12">
         <h2>${t('dash.comparison')}</h2>

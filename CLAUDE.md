@@ -74,7 +74,7 @@ des stats (`Stats`, `Message`, `Slide`, `SlideCard`) dans `js/types.d.ts`.
 | `js/export-presets.js` | Formats de sortie, calcul dpi→pixels, carte du poster |
 | `js/anonymize.js` | Remplacement des prénoms par des initiales |
 | `js/export-data.js` | Export des stats en JSON / CSV (partage **et** dashboard) |
-| `js/compare.js` | Épingle une conversation pour comparer la suivante (digest en localStorage) |
+| `js/compare.js` | Épingle une conversation pour comparer la suivante (digest en localStorage) — slide « face à face » du deck et carte côte à côte du dashboard |
 | `js/demo.js` | Conversation fictive générée (fr / en) pour `#demo` |
 | `js/vendor.js` | Chargement paresseux des scripts CDN (SRI épinglé) |
 | `js/config.js` | Cagnotte et mesure d'audience — vide par défaut |

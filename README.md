@@ -18,7 +18,7 @@ with nothing ever sent anywhere.
 - **Printable poster**: the recap in high-resolution A3 or A4, ready for the printer
 - **Anonymization**: first names can be replaced with initials before sharing
 - **Flexible period**: a single year, the full history, or any date range you pick
-- **Dashboard**: a detailed table view, filterable by participant, with CSV / JSON export
+- **Dashboard**: a detailed table view, filterable by participant, with CSV / JSON export, and side by side with a pinned conversation
 - **Sentiment analysis**: by emojis and vocabulary by default, or via local AI as an option
 - **Multilingual interface**: French, English, Spanish, German, Portuguese, Italian, Dutch, Indonesian and Turkish — detected from the browser, switchable at any time
 - **100% client-side**: no data is ever sent to a server
