@@ -93,3 +93,25 @@ describe('share target and file handlers', () => {
         expect(manifest.launch_handler.client_mode).toBe('focus-existing');
     });
 });
+
+describe('social preview', () => {
+    // Link unfurlers (WhatsApp, Slack, X…) ignore a relative og:image, and a
+    // square icon under `summary_large_image` gets cropped into a strip.
+    for (const page of ['index.html', 'dashboard.html']) {
+        const html = readFileSync(resolve(ROOT, page), 'utf8');
+        const meta = (attr, key) => html.match(new RegExp(`<meta ${attr}="${key}" content="([^"]+)"`))?.[1];
+
+        it(`${page} points og:image and twitter:image at an absolute 1200×630 file`, () => {
+            const og = meta('property', 'og:image');
+            expect(og).toMatch(/^https:\/\//);
+            expect(meta('name', 'twitter:image')).toBe(og);
+
+            const local = resolve(ROOT, new URL(og).pathname.replace(/^\/chatwrap\//, ''));
+            expect(existsSync(local), local).toBe(true);
+            const png = readFileSync(local);
+            expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+            expect(meta('property', 'og:image:width')).toBe('1200');
+            expect(meta('property', 'og:image:height')).toBe('630');
+        });
+    }
+});
