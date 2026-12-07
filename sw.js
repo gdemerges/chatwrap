@@ -184,7 +184,7 @@ self.addEventListener('fetch', (event) => {
 async function staleWhileRevalidate(request) {
     const cache = await caches.open(CACHE_NAME);
     // `ignoreSearch`: the shell is precached at bare paths (`css/style.css`)
-    // while the HTML asks for cache-busted ones (`css/style.css?v=3`). No
+    // while the HTML asks for cache-busted ones (`css/style.css?v=<commit>`). No
     // same-origin asset varies by query string, so this is safe.
     const cached = await cache.match(request, { ignoreSearch: true });
 

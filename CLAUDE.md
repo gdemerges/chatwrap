@@ -21,7 +21,8 @@ Vitest pour les tests, ESLint pour le lint.
   Changer de version, c'est recalculer les trois empreintes ; changer de modèle, c'est
   épingler sa révision dans `js/worker/sentiment-config.js`
 - Le nom du cache du service worker reste `ww-shell-dev` dans le dépôt : le déploiement le
-  réécrit en `ww-shell-<commit>`. Ne jamais le versionner à la main
+  réécrit en `ww-shell-<commit>`. Ne jamais le versionner à la main. Même règle pour les
+  feuilles de style : `?v=dev` dans le HTML, réécrit en `?v=<commit>` au déploiement
 - **CSP stricte : jamais de `style="…"` dans un gabarit HTML** (ni `'unsafe-inline'` dans la CSP). Une valeur dynamique s'écrit `data-css="color:${c}"` ; `js/ui/inline-style.js` la pose via le CSSOM. Un test échoue sur tout `style=` restant, et sur toute origine du code absente de la CSP
 - Tout le traitement reste côté client — aucun appel réseau avec des données utilisateur
 - Modules ES natifs : `import`/`export`, jamais `require`
