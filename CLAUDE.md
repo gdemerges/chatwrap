@@ -71,6 +71,7 @@ des stats (`Stats`, `Message`, `Slide`, `SlideCard`) dans `js/types.d.ts`.
 | `js/slides/_charts.js` | `makeChart` : registre Chart.js (destruction, recoloration, mouvement réduit) |
 | `js/slides/_constants.js` | `THEME` (dégradé par section), `CHART_COLORS` |
 | `js/export-image.js` | Rendu canvas des images partageables (story et poster) |
+| `js/export-video.js` | Vidéo de 5 s d'une slide : la carte de `renderCard` révélée sur son fond, enregistrée en temps réel (`MediaRecorder`) |
 | `js/export-presets.js` | Formats de sortie, calcul dpi→pixels, carte du poster |
 | `js/anonymize.js` | Remplacement des prénoms par des initiales |
 | `js/export-data.js` | Export des stats en JSON / CSV (partage **et** dashboard) |

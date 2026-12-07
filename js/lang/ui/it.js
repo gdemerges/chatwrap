@@ -191,6 +191,11 @@ export const it = {
         posterSaved: 'Poster salvato',
         imageShared: 'Immagine condivisa',
         imageSaved: 'Immagine salvata',
+        video: 'Video di questa slide',
+        videoHint: 'Animazione di 5 s, per le storie',
+        videoWorking: 'Registrazione del video (5 s)…',
+        videoShared: 'Video condiviso',
+        videoSaved: 'Video salvato',
         data: 'Esporta i dati',
         dataHint: 'Tutte le statistiche, in foglio di calcolo o in JSON.',
         dataFormat: 'Formato dei dati',
@@ -206,10 +211,15 @@ export const it = {
         copyFailed: 'Copia non riuscita, copia il link a mano',
     },
 
+    video: {
+        unsupported: 'Questo browser non può registrare video',
+        renderFailed: 'Impossibile registrare il video',
+    },
+
     image: {
         footer: '100% offline',
         shareTitle: 'Il mio Chatwrap',
-        renderFailed: 'Non è stato possibile generare l\'immagine (formato troppo grande per questo dispositivo)',
+        renderFailed: "Non è stato possibile generare l'immagine (formato troppo grande per questo dispositivo)",
         ourConversation: 'La nostra chat',
         andOthers: '{names} e altri {n}',
         presetStory: 'Storia',

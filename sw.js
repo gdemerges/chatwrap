@@ -72,6 +72,7 @@ const SHELL_ASSETS = [
     'js/config.js',
     'js/demo.js',
     'js/export-image.js',
+    'js/export-video.js',
     'js/export-presets.js',
     'js/export-data.js',
     'js/ui/chrome.js',

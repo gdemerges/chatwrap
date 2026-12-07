@@ -196,6 +196,11 @@ export const tr = {
         posterSaved: 'Afiş kaydedildi',
         imageShared: 'Görsel paylaşıldı',
         imageSaved: 'Görsel kaydedildi',
+        video: 'Bu slaytın videosu',
+        videoHint: '5 saniyelik animasyon, hikâyeler için',
+        videoWorking: 'Video kaydediliyor (5 sn)…',
+        videoShared: 'Video paylaşıldı',
+        videoSaved: 'Video kaydedildi',
         data: 'Verileri dışa aktar',
         dataHint: 'Bütün istatistikler, tablo ya da JSON olarak.',
         dataFormat: 'Veri biçimi',
@@ -209,6 +214,11 @@ export const tr = {
         linkCopied: 'Bağlantı kopyalandı!',
         linkCopiedTrimmed: 'Bağlantı kopyalandı (kısaltıldı, büyük sohbet)',
         copyFailed: 'Kopyalama başarısız — bağlantıyı elle kopyala',
+    },
+
+    video: {
+        unsupported: 'Bu tarayıcı video kaydedemiyor',
+        renderFailed: 'Video kaydedilemedi',
     },
 
     image: {

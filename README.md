@@ -14,7 +14,7 @@ with nothing ever sent anywhere.
 - **Interaction graph**: who replies to whom, as a chord diagram
 - **~30 animated slides**: rankings, charts, heatmaps, fun facts
 - **Auto-play**: story mode with a progress bar, like Instagram
-- **Image export**: every slide saves as a 1080×1920 PNG, ready to post
+- **Image export**: every slide saves as a 1080×1920 PNG, ready to post — or as a 5-second video (MP4 where the browser can write it, WebM otherwise)
 - **Printable poster**: the recap in high-resolution A3 or A4, ready for the printer
 - **Anonymization**: first names can be replaced with initials before sharing
 - **Flexible period**: a single year, the full history, or any date range you pick
@@ -150,7 +150,7 @@ export const ANALYTICS = {
 `dashboard.html`, otherwise every request is blocked and the counter records nothing.
 
 What gets sent, and nothing else: the event name (`pageview`, `analysis`, `poster`,
-`share_link`, `share_image`, `export`, `export_data`, `pin_conversation`, `dashboard`,
+`share_link`, `share_image`, `share_video`, `export`, `export_data`, `pin_conversation`, `dashboard`,
 `parse_error`) and a few technical properties (poster format, data export format, whether
 the link was anonymized). **No value derived from a conversation** — not the message count,
 not the participant count. The URL is trimmed to its path: the `#share=…` fragment holds the

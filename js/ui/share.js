@@ -12,6 +12,7 @@ import { openDialog } from './dialog.js';
 import { buildShareURL } from '../payload.js';
 import { anonymizeStats, anonymizeComparison } from '../anonymize.js';
 import { shareCard, buildPosterCard } from '../export-image.js';
+import { canRecordVideo, shareCardVideo } from '../export-video.js';
 import { exportData } from '../export-data.js';
 import { resolvePreset } from '../export-presets.js';
 import { ensureLZString } from '../vendor.js';
@@ -40,6 +41,10 @@ export function openShareSheet({ stats, comparison, card, recapCard }) {
                 ${card ? `<button class="share-action" data-action="slide" data-autofocus>
                     <span class="share-action-icon" aria-hidden="true">🖼️</span>
                     <span><strong>${t('share.slide')}</strong><small>${t('share.slideHint')}</small></span>
+                </button>` : ''}
+                ${card && canRecordVideo() ? `<button class="share-action" data-action="video">
+                    <span class="share-action-icon" aria-hidden="true">🎬</span>
+                    <span><strong>${t('share.video')}</strong><small>${t('share.videoHint')}</small></span>
                 </button>` : ''}
                 ${recapCard ? `<button class="share-action" data-action="recap">
                     <span class="share-action-icon" aria-hidden="true">🧾</span>
@@ -146,6 +151,12 @@ export function openShareSheet({ stats, comparison, card, recapCard }) {
                             if (result === 'cancelled') { btn.disabled = false; return; }
                             track('poster', { format });
                             showToast(t(result === 'shared' ? 'share.posterShared' : 'share.posterSaved'));
+                        } else if (action === 'video') {
+                            showToast(t('share.videoWorking'));
+                            const result = await shareCardVideo(card, filenameFor(card).replace(/\.png$/, ''));
+                            if (result === 'cancelled') { btn.disabled = false; return; }
+                            track('share_video');
+                            showToast(t(result === 'shared' ? 'share.videoShared' : 'share.videoSaved'));
                         } else {
                             const chosen = action === 'recap' ? recapCard : card;
                             const result = await shareCard(chosen, filenameFor(chosen));

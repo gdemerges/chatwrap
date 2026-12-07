@@ -190,6 +190,11 @@ export const es = {
         posterSaved: 'Póster guardado',
         imageShared: 'Imagen compartida',
         imageSaved: 'Imagen guardada',
+        video: 'Vídeo de esta diapositiva',
+        videoHint: 'Animación de 5 s, para historias',
+        videoWorking: 'Grabando el vídeo (5 s)…',
+        videoShared: 'Vídeo compartido',
+        videoSaved: 'Vídeo guardado',
         data: 'Exportar los datos',
         dataHint: 'Todas las estadísticas, en hoja de cálculo o en JSON.',
         dataFormat: 'Formato de los datos',
@@ -203,6 +208,11 @@ export const es = {
         linkCopied: '¡Enlace copiado!',
         linkCopiedTrimmed: 'Enlace copiado (aligerado, conversación muy grande)',
         copyFailed: 'No se ha podido copiar, copia el enlace a mano',
+    },
+
+    video: {
+        unsupported: 'Este navegador no puede grabar vídeo',
+        renderFailed: 'No se pudo grabar el vídeo',
     },
 
     image: {

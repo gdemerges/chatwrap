@@ -191,6 +191,11 @@ export const de = {
         posterSaved: 'Poster gespeichert',
         imageShared: 'Bild geteilt',
         imageSaved: 'Bild gespeichert',
+        video: 'Video dieser Folie',
+        videoHint: '5-Sekunden-Animation, für Storys',
+        videoWorking: 'Video wird aufgenommen (5 s)…',
+        videoShared: 'Video geteilt',
+        videoSaved: 'Video gespeichert',
         data: 'Daten exportieren',
         dataHint: 'Alle Statistiken, als Tabelle oder als JSON.',
         dataFormat: 'Datenformat',
@@ -204,6 +209,11 @@ export const de = {
         linkCopied: 'Link kopiert!',
         linkCopiedTrimmed: 'Link kopiert (gekürzt, sehr großer Chat)',
         copyFailed: 'Kopieren nicht möglich, kopiere den Link von Hand',
+    },
+
+    video: {
+        unsupported: 'Dieser Browser kann kein Video aufnehmen',
+        renderFailed: 'Das Video konnte nicht aufgenommen werden',
     },
 
     image: {

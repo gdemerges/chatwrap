@@ -116,6 +116,26 @@ export async function renderCard(card, options = {}) {
 }
 
 /**
+ * The card's background alone — the first frame of the video export, which
+ * then reveals `renderCard`'s content over it.
+ *
+ * @param {import('./types.d.ts').SlideCard} card
+ * @param {{ preset?: string }} [options]
+ * @returns {HTMLCanvasElement}
+ */
+export function renderCardBackground(card, options = {}) {
+    const preset = resolvePreset(options.preset || 'story');
+    const scale = preset.widthPx / BASE_W;
+    const canvas = document.createElement('canvas');
+    canvas.width = preset.widthPx;
+    canvas.height = preset.heightPx;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+    paintBackground(ctx, { w: BASE_W, h: preset.heightPx / scale }, PALETTES[card.gradient] || DEFAULT_PALETTE);
+    return canvas;
+}
+
+/**
  * @param {import('./types.d.ts').SlideCard} card
  * @param {{ preset?: string }} [options]
  * @returns {Promise<Blob>}

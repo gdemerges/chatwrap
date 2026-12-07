@@ -191,6 +191,11 @@ export const nl = {
         posterSaved: 'Poster opgeslagen',
         imageShared: 'Afbeelding gedeeld',
         imageSaved: 'Afbeelding opgeslagen',
+        video: 'Video van deze slide',
+        videoHint: 'Animatie van 5 s, voor stories',
+        videoWorking: 'Video wordt opgenomen (5 s)…',
+        videoShared: 'Video gedeeld',
+        videoSaved: 'Video opgeslagen',
         data: 'De gegevens exporteren',
         dataHint: 'Alle statistieken, als spreadsheet of als JSON.',
         dataFormat: 'Gegevensformaat',
@@ -204,6 +209,11 @@ export const nl = {
         linkCopied: 'Link gekopieerd!',
         linkCopiedTrimmed: 'Link gekopieerd (ingekort, erg groot gesprek)',
         copyFailed: 'Kopiëren lukt niet, kopieer de link met de hand',
+    },
+
+    video: {
+        unsupported: 'Deze browser kan geen video opnemen',
+        renderFailed: 'De video kon niet worden opgenomen',
     },
 
     image: {
@@ -223,7 +233,7 @@ export const nl = {
         images: 'Afbeeldingen',
         gifs: 'GIF\'s',
         stickers: 'Stickers',
-        videos: 'Video\'s',
+        videos: "Video's",
         audio: 'Spraakberichten',
         documents: 'Documenten',
         links: 'Links',

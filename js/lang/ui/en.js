@@ -191,6 +191,11 @@ export const en = {
         posterSaved: 'Poster saved',
         imageShared: 'Image shared',
         imageSaved: 'Image saved',
+        video: 'Video of this slide',
+        videoHint: '5-second animation, for stories',
+        videoWorking: 'Recording the video (5 s)…',
+        videoShared: 'Video shared',
+        videoSaved: 'Video saved',
         data: 'Export the data',
         dataHint: 'Every stat, as a spreadsheet or as JSON.',
         dataFormat: 'Data format',
@@ -204,6 +209,11 @@ export const en = {
         linkCopied: 'Link copied!',
         linkCopiedTrimmed: 'Link copied (trimmed, large conversation)',
         copyFailed: 'Copying failed — copy the link by hand',
+    },
+
+    video: {
+        unsupported: "This browser can't record video",
+        renderFailed: "The video couldn't be recorded",
     },
 
     image: {

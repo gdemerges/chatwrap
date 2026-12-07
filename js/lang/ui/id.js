@@ -196,6 +196,11 @@ export const id = {
         posterSaved: 'Poster disimpan',
         imageShared: 'Gambar dibagikan',
         imageSaved: 'Gambar disimpan',
+        video: 'Video slide ini',
+        videoHint: 'Animasi 5 detik, untuk story',
+        videoWorking: 'Merekam video (5 detik)…',
+        videoShared: 'Video dibagikan',
+        videoSaved: 'Video disimpan',
         data: 'Ekspor datanya',
         dataHint: 'Semua statistik, sebagai lembar kerja atau JSON.',
         dataFormat: 'Format data',
@@ -209,6 +214,11 @@ export const id = {
         linkCopied: 'Tautan disalin!',
         linkCopiedTrimmed: 'Tautan disalin (dipangkas, percakapan besar)',
         copyFailed: 'Penyalinan gagal — salin tautannya secara manual',
+    },
+
+    video: {
+        unsupported: 'Peramban ini tidak bisa merekam video',
+        renderFailed: 'Video tidak dapat direkam',
     },
 
     image: {

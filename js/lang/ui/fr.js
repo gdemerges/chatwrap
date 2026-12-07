@@ -197,6 +197,11 @@ export const fr = {
         posterSaved: 'Poster enregistré',
         imageShared: 'Image partagée',
         imageSaved: 'Image enregistrée',
+        video: 'Vidéo de cette slide',
+        videoHint: 'Animation de 5 s, pour les stories',
+        videoWorking: 'Enregistrement de la vidéo (5 s)…',
+        videoShared: 'Vidéo partagée',
+        videoSaved: 'Vidéo enregistrée',
         data: 'Exporter les données',
         dataHint: 'Toutes les stats, dans un tableur ou en JSON.',
         dataFormat: 'Format des données',
@@ -210,6 +215,11 @@ export const fr = {
         linkCopied: 'Lien copié\u00a0!',
         linkCopiedTrimmed: 'Lien copié (allégé, conversation volumineuse)',
         copyFailed: 'Copie impossible, copie le lien manuellement',
+    },
+
+    video: {
+        unsupported: 'Ce navigateur ne sait pas enregistrer de vidéo',
+        renderFailed: "La vidéo n'a pas pu être enregistrée",
     },
 
     image: {

@@ -15,6 +15,10 @@ vi.mock('../js/export-image.js', () => ({
     shareCard: vi.fn(),
     buildPosterCard: vi.fn(() => ({ kind: 'poster' })),
 }));
+vi.mock('../js/export-video.js', () => ({
+    canRecordVideo: vi.fn(() => true),
+    shareCardVideo: vi.fn(),
+}));
 vi.mock('../js/export-data.js', () => ({
     exportData: vi.fn(() => 'chatwrap-data.csv'),
 }));
@@ -29,6 +33,7 @@ vi.mock('../js/analytics.js', () => ({ track: vi.fn() }));
 
 import { openShareSheet } from '../js/ui/share.js';
 import { shareCard, buildPosterCard } from '../js/export-image.js';
+import { canRecordVideo, shareCardVideo } from '../js/export-video.js';
 import { exportData } from '../js/export-data.js';
 import { track } from '../js/analytics.js';
 import { parse } from '../js/parser.js';
@@ -292,6 +297,36 @@ describe('data action', () => {
         expect($('#share-toast').textContent).toBe(t('error.prefix', { message: 'disk full' }));
         expect($('#share-toast').classList.contains('error')).toBe(true);
         expect(btn.disabled).toBe(false);
+    });
+});
+
+describe('video action', () => {
+    it('records the slide card, named like its image, and counts it', async () => {
+        shareCardVideo.mockResolvedValueOnce('downloaded');
+        open();
+        clickAction('video');
+        await flush();
+        expect(shareCardVideo).toHaveBeenCalledWith(card, 'chatwrap-ca-ca-la');
+        expect(track).toHaveBeenCalledWith('share_video');
+        expect($('#share-toast').textContent).toBe(t('share.videoSaved'));
+    });
+
+    it('treats a dismissed share sheet as nothing happening', async () => {
+        shareCardVideo.mockResolvedValueOnce('cancelled');
+        open();
+        clickAction('video');
+        await flush();
+        expect(track).not.toHaveBeenCalledWith('share_video');
+        expect($('[data-action="video"]').disabled).toBe(false);
+    });
+
+    it('is not offered where the browser cannot record, nor without a slide', () => {
+        canRecordVideo.mockReturnValueOnce(false);
+        open();
+        expect($('[data-action="video"]')).toBeNull();
+
+        open({ stats, card: null, recapCard });
+        expect($('[data-action="video"]')).toBeNull();
     });
 });
 

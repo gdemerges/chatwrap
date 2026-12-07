@@ -15,6 +15,7 @@
  * oversized canvas with an empty image and no error at all; a blank poster is
  * indistinguishable from a working one until somebody opens the PNG.
  */
+import { statSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
 /**
@@ -191,6 +192,22 @@ test('the A4 poster renders a bitmap that is not blank', async ({ page }) => {
     // removed the drawn text alone still lit enough pixels to pass, so the
     // assertion survived a poster that was transparent everywhere it mattered.
     expect(result.lit / result.total).toBeGreaterThan(0.98);
+});
+
+test('a slide records as a five-second video', async ({ page }) => {
+    // MediaRecorder exists in both engines here; a browser without it never
+    // shows the button (tests/export-video.test.js, tests/share.test.js).
+    const errors = await bootDemo(page);
+    await page.click('#share-btn');
+    const [download] = await Promise.all([
+        page.waitForEvent('download', { timeout: 20_000 }),
+        page.locator('[data-action="video"]').click(),
+    ]);
+    expect(download.suggestedFilename()).toMatch(/^chatwrap-[a-z0-9-]+\.(mp4|webm)$/);
+    const { size } = statSync(await download.path());
+    // Five seconds of 1080×1920: a header-only file is a few hundred bytes.
+    expect(size).toBeGreaterThan(200_000);
+    expect(errors).toEqual([]);
 });
 
 test('the dashboard opens from the deck and renders its tables', async ({ page }) => {
